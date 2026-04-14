@@ -1,8 +1,43 @@
 {% extends 'app.html' %}
+{% block title %}AuthFlow — Welcome{% endblock %}
 {% block content %}
 
+<section class="hero-section">
 
-<h2>Home page </h2>
+  <div class="hero-badge">
+    <i class="bi bi-shield-fill-check"></i>
+    Secure &amp; Modern Authentication
+  </div>
 
+  <h1 class="hero-title">
+    The Auth System<br>
+    Built for <span class="gradient-text">Developers</span>
+  </h1>
+
+  <p class="hero-sub">
+    A blazing-fast, secure login &amp; registration system powered by
+    Flask, MySQL, and bcrypt. Get authenticated in seconds.
+  </p>
+
+  <div class="hero-cta">
+    <a href="/register" class="hero-btn-primary" id="cta-register">
+      <i class="bi bi-person-plus-fill"></i>
+      Create Account
+    </a>
+    <a href="/login" class="hero-btn-secondary" id="cta-login">
+      <i class="bi bi-box-arrow-in-right"></i>
+      Sign In
+    </a>
+  </div>
+
+  <div class="hero-features">
+    <div class="feature-pill"><i class="bi bi-lock-fill"></i> bcrypt Hashing</div>
+    <div class="feature-pill"><i class="bi bi-database-fill-check"></i> MySQL Backend</div>
+    <div class="feature-pill"><i class="bi bi-lightning-fill"></i> Flask Sessions</div>
+    <div class="feature-pill"><i class="bi bi-shield-fill"></i> CSRF Protection</div>
+    <div class="feature-pill"><i class="bi bi-phone-fill"></i> Fully Responsive</div>
+  </div>
+
+</section>
 
 {% endblock %}

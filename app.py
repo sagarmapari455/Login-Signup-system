@@ -10,7 +10,7 @@ app = Flask(__name__)
 # MySQL Configuration
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = ''
+app.config['MYSQL_PASSWORD'] = '8329'
 app.config['MYSQL_DB'] = 'mydatabase'
 app.secret_key = 'your_secret_key_here'
 

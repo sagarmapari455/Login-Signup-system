@@ -1,18 +1,107 @@
 {% extends 'app.html' %}
+{% block title %}Dashboard — AuthFlow{% endblock %}
 {% block content %}
 
+{% if user %}
+<div class="dashboard-container">
 
-<div class="container">
-  <h2>Welcome to the Dashboard</h2>
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-alert flash-success" role="alert" style="margin-bottom:28px;">
+      <i class="bi bi-check-circle-fill"></i>
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  {% endwith %}
 
-    {% if user %}
-        <p>user information</p>
-        <ul>
-            <li>Name : {{ user[1] }}</li>
-            <li>Email : {{ user[2] }}</li>
-        </ul>
-        <a href="/logout" class="btn btn-dark">Logout</a>
-    {% endif %}
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="dashboard-greeting">
+      <h1>Hello, <span>{{ user[1] }}</span> 👋</h1>
+      <p>You're successfully logged in to your AuthFlow dashboard.</p>
+    </div>
+    <div class="dashboard-avatar" id="user-avatar" title="{{ user[1] }}">
+      {{ user[1][0] | upper }}
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <div>
+        <div class="stat-label">Username</div>
+        <div class="stat-value">{{ user[1] }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pink">
+        <i class="bi bi-envelope-fill"></i>
+      </div>
+      <div>
+        <div class="stat-label">Email</div>
+        <div class="stat-value">{{ user[2] }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="bi bi-shield-fill-check"></i>
+      </div>
+      <div>
+        <div class="stat-label">Status</div>
+        <div class="stat-value" style="color:var(--success);">● Active</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Info Card -->
+  <div class="info-card">
+    <div class="info-card-header">
+      <i class="bi bi-person-vcard-fill"></i>
+      Account Information
+    </div>
+
+    <div class="info-row">
+      <div class="info-row-label">User ID</div>
+      <div class="info-row-value" style="font-family:monospace; color:var(--text-muted);">#{{ user[0] }}</div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-row-label">Name</div>
+      <div class="info-row-value">{{ user[1] }}</div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-row-label">Email</div>
+      <div class="info-row-value">{{ user[2] }}</div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-row-label">Auth Method</div>
+      <div class="info-row-value" style="display:flex;align-items:center;gap:8px;">
+        <i class="bi bi-lock-fill" style="color:var(--accent-1);"></i>
+        bcrypt Password
+      </div>
+    </div>
+
+    <div class="info-row" style="justify-content:flex-end; background:none;">
+      <a href="/logout" class="btn-danger-custom" id="logout-btn">
+        <i class="bi bi-box-arrow-right"></i>
+        Sign Out
+      </a>
+    </div>
+  </div>
+
 </div>
+{% endif %}
 
 {% endblock %}
